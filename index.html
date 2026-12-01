@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Bestie 🎀</title>
+    <meta
+      name="description"
+      content="An interactive digital birthday greeting card, scrapbook, and 12+ year friendship keepsake for my Bestie."
+    />
+    <meta property="og:title" content="Happy Birthday, Bestie 🎀" />
+    <meta
+      property="og:description"
+      content="An interactive digital birthday greeting card, scrapbook, and 12+ year friendship keepsake for my Bestie."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif), Caveat (Handwritten), Plus Jakarta Sans (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Vanilla CSS -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Full-viewport Canvas for Celebratory Confetti & Floating Petals -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Floating Chime Toggle (appears after envelope is opened) -->
+    <button
+      id="sound-toggle"
+      class="sound-toggle is-hidden"
+      type="button"
+      aria-label="Play gentle birthday chime"
+      aria-pressed="false"
+      title="Play birthday chime"
+    >
+      <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+
+    <!-- ===================================================================
+         1. OPENING SCREEN — INTERACTIVE ENVELOPE
+         =================================================================== -->
+    <section id="envelope-screen" class="envelope-screen" aria-label="Birthday envelope greeting">
+      <div class="ambient-layer" aria-hidden="true">
+        <span class="ambient-sparkle s1">✦</span>
+        <span class="ambient-sparkle s2">✧</span>
+        <span class="ambient-sparkle s3">✦</span>
+        <span class="ambient-sparkle s4">♡</span>
+        <span class="ambient-sparkle s5">✧</span>
+        <span class="ambient-sparkle s6">♡</span>
+      </div>
+
+      <div class="envelope-stage">
+        <p class="envelope-kicker">A Special Keepsake For You</p>
+        <h1 class="envelope-heading">Hey Bestie! I Have Something For You...</h1>
+
+        <!-- 3D Tactile Envelope -->
+        <div id="envelope-wrapper" class="envelope-wrapper">
+          <div class="envelope" role="img" aria-label="Sealed blush pink birthday envelope for my Bestie">
+            <!-- Envelope Back Pocket -->
+            <div class="envelope-back"></div>
+
+            <!-- Peeking Inner Greeting Card -->
+            <div class="envelope-letter-peek">
+              <div class="peek-ribbon" aria-hidden="true">
+                <svg viewBox="0 0 80 34" fill="none">
+                  <path d="M40 17C30 6 12 4 10 15C8 24 26 24 40 17Z" fill="#f497b6" stroke="#c85a7c" stroke-width="1.5" />
+                  <path d="M40 17C50 6 68 4 70 15C72 24 54 24 40 17Z" fill="#f497b6" stroke="#c85a7c" stroke-width="1.5" />
+                  <path d="M36 19L24 32M44 19L56 32" stroke="#c85a7c" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="40" cy="17" r="4.5" fill="#e76d8f" stroke="#c85a7c" stroke-width="1.5" />
+                </svg>
+              </div>
+              <p class="peek-title">Happy Birthday, Bestie</p>
+              <p class="peek-sub">12+ years of us, wrapped inside ♡</p>
+            </div>
+
+            <!-- Envelope Front Triangles -->
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+
+            <!-- Top Animated Flap -->
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <button id="open-envelope-btn" class="primary-btn envelope-cta" type="button">
+          Open Your Surprise 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MAIN GREETING CARD EXPERIENCE (Revealed after opening envelope)
+         =================================================================== -->
+    <main id="card-experience" class="card-experience is-hidden" aria-hidden="true">
+      <!-- Floating Decorative Layer (Butterflies, Hearts, Sparkles) -->
+      <div class="floating-decor" aria-hidden="true">
+        <!-- Fluttering Butterflies -->
+        <div class="butterfly b1">
+          <svg viewBox="0 0 64 56" fill="none">
+            <path class="wing wing-left" d="M32 28C22 8 4 6 6 22C7 31 18 33 28 30C18 34 12 45 19 49C26 52 31 41 32 32" fill="#f7b2c8" stroke="#c85a7c" stroke-width="1.5" />
+            <path class="wing wing-right" d="M32 28C42 8 60 6 58 22C57 31 46 33 36 30C46 34 52 45 45 49C38 52 33 41 32 32" fill="#fbd1df" stroke="#c85a7c" stroke-width="1.5" />
+            <path d="M32 18V42" stroke="#6e4b5b" stroke-width="2" stroke-linecap="round" />
+            <path d="M32 18C30 13 27 11 25 11M32 18C34 13 37 11 39 11" stroke="#6e4b5b" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="butterfly b2">
+          <svg viewBox="0 0 64 56" fill="none">
+            <path class="wing wing-left" d="M32 28C22 8 4 6 6 22C7 31 18 33 28 30C18 34 12 45 19 49C26 52 31 41 32 32" fill="#fde3ec" stroke="#d46a8c" stroke-width="1.5" />
+            <path class="wing wing-right" d="M32 28C42 8 60 6 58 22C57 31 46 33 36 30C46 34 52 45 45 49C38 52 33 41 32 32" fill="#f7b2c8" stroke="#d46a8c" stroke-width="1.5" />
+            <path d="M32 18V42" stroke="#6e4b5b" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="butterfly b3">
+          <svg viewBox="0 0 64 56" fill="none">
+            <path class="wing wing-left" d="M32 28C22 8 4 6 6 22C7 31 18 33 28 30C18 34 12 45 19 49C26 52 31 41 32 32" fill="#f9c6d7" stroke="#c85a7c" stroke-width="1.5" />
+            <path class="wing wing-right" d="M32 28C42 8 60 6 58 22C57 31 46 33 36 30C46 34 52 45 45 49C38 52 33 41 32 32" fill="#fde3ec" stroke="#c85a7c" stroke-width="1.5" />
+            <path d="M32 18V42" stroke="#6e4b5b" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Gentle Floating Hearts & Sparkles -->
+        <span class="float-item f1">♡</span>
+        <span class="float-item f2">✦</span>
+        <span class="float-item f3">💗</span>
+        <span class="float-item f4">✧</span>
+        <span class="float-item f5">♡</span>
+        <span class="float-item f6">✦</span>
+      </div>
+
+      <!-- =================================================================
+           2. BIRTHDAY HERO SECTION (Full-Width Dreamy Coquette Keepsake)
+           ================================================================= -->
+      <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+        <div class="container hero-container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <!-- Delicate Coquette Ribbon Bow -->
+              <div class="hero-bow hero-anim-1" aria-hidden="true">
+                <svg viewBox="0 0 140 52" fill="none">
+                  <path d="M70 24C52 6 20 4 15 22C11 38 45 36 70 24Z" fill="#fad2e1" stroke="#c85a7c" stroke-width="1.8" />
+                  <path d="M70 24C88 6 120 4 125 22C129 38 95 36 70 24Z" fill="#f7b8cd" stroke="#c85a7c" stroke-width="1.8" />
+                  <path d="M64 27L42 48M76 27L98 48" stroke="#c85a7c" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="70" cy="24" r="6.5" fill="#e76d8f" stroke="#c85a7c" stroke-width="1.8" />
+                </svg>
+              </div>
+
+              <p class="hero-kicker hero-anim-1">Celebrating 12+ Years of Us ✦</p>
+
+              <h1 id="hero-heading" class="hero-title hero-anim-2">
+                HAPPY BIRTHDAY, <span class="hero-title-accent">BESTIE!</span> 🎀
+              </h1>
+
+              <p class="hero-script-sub hero-anim-3">
+                My forever person, my safe place, my sunshine ♡
+              </p>
+
+              <p class="hero-message hero-anim-4">
+                From braided school mornings to fearless adventures, you have been my safest place,
+                my loudest laugh, and the brightest chapter of every single year. Today is all about
+                celebrating your magic, Bestie.
+              </p>
+
+              <div class="hero-quote-strip hero-anim-4">
+                <span class="quote-pin" aria-hidden="true">💗</span>
+                <span>“Life feels softer, funnier &amp; infinitely prettier with you in it.”</span>
+              </div>
+
+              <div class="hero-actions hero-anim-5">
+                <a href="#letter" class="primary-btn">Read Your Letter 💌</a>
+                <a href="#memories" class="secondary-btn">See Our Memories</a>
+              </div>
+            </div>
+
+            <!-- Rich Pinterest Scrapbook Keepsake Moodboard -->
+            <div class="hero-moodboard" aria-label="Featured friendship memories collage">
+              <!-- Soft Pastel Glow Halo -->
+              <div class="moodboard-halo" aria-hidden="true"></div>
+
+              <!-- Floating Tiny Sparkles & Hearts -->
+              <span class="mb-sparkle ms1" aria-hidden="true">✦</span>
+              <span class="mb-sparkle ms2" aria-hidden="true">♡</span>
+              <span class="mb-sparkle ms3" aria-hidden="true">✧</span>
+
+              <!-- Mini Keepsake Note Card -->
+              <div class="moodboard-note" aria-hidden="true">
+                <span class="note-tape"></span>
+                <span class="note-script">12+ yrs</span>
+                <span class="note-sub">&amp; forever ♡</span>
+              </div>
+
+              <!-- Back-Left Throwback Polaroid -->
+              <figure class="hero-polaroid hero-polaroid-left">
+                <div class="washi-tape tape-cream" aria-hidden="true"></div>
+                <div class="photo-frame">
+                  <img
+                    src="./assets/images/memory-01.png"
+                    alt="School days selfie in uniforms and braids"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption>Day One ♡</figcaption>
+              </figure>
+
+              <!-- Back-Right Adventure Polaroid -->
+              <figure class="hero-polaroid hero-polaroid-back">
+                <div class="washi-tape tape-blush" aria-hidden="true"></div>
+                <div class="photo-frame">
+                  <img
+                    src="./assets/images/memory-14.png"
+                    alt="Smiling together in blue adventure helmets before zip-lining"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption>Every adventure</figcaption>
+              </figure>
+
+              <!-- Center-Front Sweetest Memory Polaroid -->
+              <figure class="hero-polaroid hero-polaroid-front">
+                <div class="washi-tape tape-blush" aria-hidden="true"></div>
+                <span class="polaroid-bow-sticker" aria-hidden="true">🎀</span>
+                <div class="photo-frame">
+                  <img
+                    src="./assets/images/memory-08.png"
+                    alt="Sweet cheek kiss and biggest smile together at home"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption>My favourite person 💗</figcaption>
+              </figure>
+
+              <!-- Wax Heart Stamp Charm -->
+              <div class="moodboard-wax-charm" aria-hidden="true">
+                <span>♥</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll Indicator -->
+          <div class="scroll-wrap">
+            <a href="#letter" class="scroll-indicator" aria-label="Scroll for your surprises">
+              <span class="scroll-text">Scroll for Your Surprises</span>
+              <span class="scroll-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Delicate Ribbon Divider -->
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-motif">♡ ✦ ♡</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- =================================================================
+           3. SPECIAL BIRTHDAY LETTER (Handwritten Paper Card + Typewriter)
+           ================================================================= -->
+      <section id="letter" class="letter-section" aria-labelledby="letter-heading">
+        <div class="container narrow">
+          <div class="section-header">
+            <p class="section-kicker">Written From the Heart</p>
+            <h2 id="letter-heading" class="section-title">A Little Note Just For You</h2>
+          </div>
+
+          <article class="stationery-card">
+            <!-- Top Ribbon Crest -->
+            <div class="stationery-bow" aria-hidden="true">
+              <svg viewBox="0 0 96 36" fill="none">
+                <path d="M48 18C35 5 14 4 12 16C10 26 32 26 48 18Z" fill="#fad2e1" stroke="#c85a7c" stroke-width="1.6" />
+                <path d="M48 18C61 5 82 4 84 16C86 26 64 26 48 18Z" fill="#f7b8cd" stroke="#c85a7c" stroke-width="1.6" />
+                <circle cx="48" cy="18" r="4.5" fill="#e76d8f" stroke="#c85a7c" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="stationery-inner">
+              <div class="letter-meta">
+                <span class="letter-date">Birthday Edition · 12+ Years of Us</span>
+              </div>
+
+              <p class="letter-salutation">Dearest Bestie,</p>
+
+              <!-- Typewriter Target Container -->
+              <div
+                id="typewriter-body"
+                class="letter-body"
+                aria-live="polite"
+              ></div>
+
+              <div id="letter-signature" class="letter-signature">
+                <p class="sig-closing">With all the love in my heart,</p>
+                <p class="sig-name">Forever Your Person 💗</p>
+              </div>
+            </div>
+
+            <!-- Corner Wax Stamp -->
+            <div class="stationery-seal" aria-hidden="true">
+              <span>♡</span>
+            </div>
+          </article>
+
+          <div class="letter-controls">
+            <button id="letter-control-btn" class="secondary-btn" type="button">
+              Read Full Letter Instantly
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. OUR FRIENDSHIP MEMORIES (Pinterest Polaroid Scrapbook)
+           ================================================================= -->
+      <section id="memories" class="memories-section" aria-labelledby="memories-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Pinterest Scrapbook Board</p>
+            <h2 id="memories-heading" class="section-title">Our Friendship Memories</h2>
+            <p class="section-subtitle">
+              Click any Polaroid to open it up close and relive our favourite moments together.
+            </p>
+          </div>
+
+          <!-- Polaroid Grid Populated by script.js -->
+          <div id="polaroid-grid" class="polaroid-grid"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. OUR FRIENDSHIP TIMELINE (12+ Years Cute Scrapbook Ribbon Diary)
+           ================================================================= -->
+      <section id="timeline" class="timeline-section" aria-labelledby="timeline-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">12+ Years &amp; Counting</p>
+            <h2 id="timeline-heading" class="section-title">Our Friendship Timeline</h2>
+            <p class="section-subtitle">
+              Twelve sweet years of growing up side by side—every chapter tied together with love.
+            </p>
+          </div>
+
+          <div class="timeline-diary">
+            <!-- Top Ribbon Crest -->
+            <div class="timeline-crest" aria-hidden="true">
+              <span class="crest-badge">🎀 12+ Years of Us</span>
+            </div>
+
+            <div class="timeline-track">
+              <!-- Milestone 1 -->
+              <article class="timeline-item timeline-left reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">🎀</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-blush" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-01.png"
+                        alt="School days selfie in uniforms and braids"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 01 · 2014</span>
+                    <h3 class="timeline-card-title">Where It All Began</h3>
+                    <p>
+                      Braided hair, Kendriya Vidyalaya corridors, sharing tiffins between bells, and
+                      turning into inseparable best friends without even trying.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Milestone 2 -->
+              <article class="timeline-item timeline-right reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">🌸</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-cream" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-02.png"
+                        alt="Throwback selfie with pink heart filter"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 02 · 2016</span>
+                    <h3 class="timeline-card-title">Endless Giggles &amp; Heart Filters</h3>
+                    <p>
+                      A thousand silly selfies, secret eye-contact across the classroom, and inside
+                      jokes that could make us laugh until our cheeks hurt.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Milestone 3 -->
+              <article class="timeline-item timeline-left reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">❄️</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-blush" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-04.png"
+                        alt="Cozy winter sweaters black and white selfie"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 03 · 2019</span>
+                    <h3 class="timeline-card-title">Growing Up Side By Side</h3>
+                    <p>
+                      Winter sweaters, late-evening talks, surviving exams together, and learning
+                      who we were becoming—always with each other in our corner.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Milestone 4 -->
+              <article class="timeline-item timeline-right reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">💗</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-cream" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-06.png"
+                        alt="Warm tight hug in red top and yellow kurta"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 04 · 2021</span>
+                    <h3 class="timeline-card-title">My Safe Place, Always</h3>
+                    <p>
+                      No matter how busy life got, one hug or one phone call with you felt like
+                      coming right back home.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Milestone 5 -->
+              <article class="timeline-item timeline-left reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">✨</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-blush" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-12.png"
+                        alt="Dressed up in festive ethnic outfits and jhumkas"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 05 · 2023</span>
+                    <h3 class="timeline-card-title">Festive Glow &amp; Mirror Selfies</h3>
+                    <p>
+                      Dressing up in kurtis and jhumkas, hyping each other up in front of every
+                      mirror, and celebrating life's brightest milestones together.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Milestone 6 -->
+              <article class="timeline-item timeline-right reveal-on-scroll">
+                <div class="timeline-heart" aria-hidden="true">♥</div>
+                <div class="timeline-card">
+                  <span class="card-sticker" aria-hidden="true">🦋</span>
+                  <div class="timeline-polaroid">
+                    <span class="mini-tape tape-cream" aria-hidden="true"></span>
+                    <div class="timeline-thumb">
+                      <img
+                        src="./assets/images/memory-14.png"
+                        alt="Adventure park zip-lining in blue helmets"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">Chapter 06 · 2026 &amp; Forever</span>
+                    <h3 class="timeline-card-title">12+ Years &amp; Still Fearless</h3>
+                    <p>
+                      From childhood dreams to treetop adventures—twelve years down, and a whole
+                      lifetime of unforgettable memories left to make.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Bottom Forever Charm -->
+            <div class="timeline-finale" aria-hidden="true">
+              <span class="finale-badge">To Be Continued Forever ♡</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5B. INTERACTIVE LOVE-NOTE JAR FOR BESTIE
+           ================================================================= -->
+      <section id="love-jar" class="jar-section" aria-labelledby="jar-heading">
+        <div class="container narrow">
+          <div class="jar-showcase reveal-on-scroll">
+            <div class="jar-visual" aria-hidden="true">
+              <div class="mason-jar">
+                <div class="jar-lid">
+                  <span class="jar-ribbon">🎀</span>
+                </div>
+                <div class="jar-neck"></div>
+                <div class="jar-glass">
+                  <span class="jar-heart jh1">💗</span>
+                  <span class="jar-heart jh2">♡</span>
+                  <span class="jar-heart jh3">✨</span>
+                  <span class="jar-heart jh4">♡</span>
+                  <span class="jar-heart jh5">💗</span>
+                  <span class="jar-label">Bestie's<br />Happy Jar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="jar-content">
+              <p class="section-kicker">Little Reminders For You</p>
+              <h2 id="jar-heading" class="section-title jar-title">Bestie's Love-Note Jar</h2>
+              <p class="jar-subtitle">
+                Whenever you need a smile, pull a tiny folded note from this jar.
+              </p>
+
+              <div class="jar-note-card" aria-live="polite">
+                <span id="jar-note-count" class="jar-note-count">Note 1 of 10</span>
+                <p id="jar-note-text" class="jar-note-text">
+                  Bestie, you are the kind of once-in-a-lifetime friend people write stories about.
+                </p>
+              </div>
+
+              <button id="pull-note-btn" class="primary-btn" type="button">
+                Pull Another Note 💌
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. SPECIAL SURPRISE SECTION — ANIMATED BIRTHDAY CAKE & WISH
+           ================================================================= -->
+      <section id="cake-surprise" class="cake-section" aria-labelledby="cake-heading">
+        <div class="container narrow">
+          <div class="section-header">
+            <p class="section-kicker">Close Your Eyes &amp; Believe</p>
+            <h2 id="cake-heading" class="section-title">Make a Wish, Bestie</h2>
+            <p class="section-subtitle">
+              Tap the button below (or click the candles!) to blow them out and unlock your wish.
+            </p>
+          </div>
+
+          <div class="cake-stage">
+            <!-- Animated Pastel 3-Tier Birthday Cake -->
+            <div id="birthday-cake" class="birthday-cake">
+              <!-- Custom Name Cake Topper -->
+              <div class="cake-name-topper" aria-hidden="true">Bestie 🎀</div>
+
+              <!-- Candles Row -->
+              <div class="candles-row" role="group" aria-label="Five lit birthday candles">
+                <button class="candle" type="button" aria-label="Blow out candle 1">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body stripe-pink"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 2">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body stripe-gold"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 3">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body stripe-rose"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 4">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body stripe-gold"></span>
+                </button>
+                <button class="candle" type="button" aria-label="Blow out candle 5">
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="smoke"></span>
+                  <span class="wick"></span>
+                  <span class="candle-body stripe-pink"></span>
+                </button>
+              </div>
+
+              <!-- Top Tier -->
+              <div class="cake-tier tier-top">
+                <div class="frosting-drips">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-berries" aria-hidden="true">
+                  <span class="berry b-left"></span>
+                  <span class="berry b-mid"></span>
+                  <span class="berry b-right"></span>
+                </div>
+              </div>
+
+              <!-- Middle Tier -->
+              <div class="cake-tier tier-mid">
+                <div class="frosting-drips">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-pearls" aria-hidden="true"></div>
+              </div>
+
+              <!-- Bottom Tier with Satin Ribbon -->
+              <div class="cake-tier tier-bottom">
+                <div class="frosting-drips">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon">
+                  <span class="cake-ribbon-bow" aria-hidden="true">🎀</span>
+                </div>
+              </div>
+
+              <!-- Scalloped Cake Stand -->
+              <div class="cake-plate"></div>
+              <div class="cake-pedestal"></div>
+            </div>
+
+            <!-- Wish Action Buttons -->
+            <div class="cake-actions">
+              <button id="make-wish-btn" class="primary-btn" type="button">
+                Make a Wish 🕯️
+              </button>
+              <button id="relight-btn" class="secondary-btn is-hidden" type="button">
+                Relight Candles ✨
+              </button>
+            </div>
+
+            <!-- Revealed Wish Message -->
+            <div id="wish-reveal" class="wish-reveal is-hidden" aria-live="polite">
+              <p class="wish-badge-text">Your Wish Has Been Sent to the Stars ✦</p>
+              <h3 class="wish-title">May Every Dream Come True, Bestie!</h3>
+              <p class="wish-copy">
+                May this year wrap you in soft mornings, gentle peace, wild laughter, new places to
+                explore, and everything your sweet heart has been quietly hoping for. You deserve the
+                entire universe, Bestie.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. FINAL SURPRISE
+           ================================================================= -->
+      <section id="final-surprise" class="final-section" aria-labelledby="final-heading">
+        <div class="container narrow">
+          <div class="final-card reveal-on-scroll">
+            <!-- Animated Beating Layered Heart -->
+            <div class="beating-heart-wrap" aria-hidden="true">
+              <span class="heart-halo"></span>
+              <svg class="beating-heart" viewBox="0 0 64 60" fill="none">
+                <path
+                  d="M32 54.5C32 54.5 6 38.2 6 19.8C6 11.4 12.6 5 20.6 5C25.5 5 29.8 7.5 32 11.2C34.2 7.5 38.5 5 43.4 5C51.4 5 58 11.4 58 19.8C58 38.2 32 54.5 32 54.5Z"
+                  fill="#e76d8f"
+                  stroke="#c85a7c"
+                  stroke-width="2"
+                />
+                <path
+                  d="M21 13C16.5 13 13 16.5 13 21"
+                  stroke="#ffe4ec"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <p class="section-kicker">Forever &amp; Always</p>
+            <h2 id="final-heading" class="final-quote">
+              No matter where life takes us, you'll always be my favourite person. Love you, Bestie! 💗
+            </h2>
+
+            <div class="final-actions">
+              <button id="final-surprise-btn" class="primary-btn" type="button">
+                Open Final Surprise ✨
+              </button>
+              <button id="replay-envelope-btn" class="secondary-btn" type="button">
+                Replay Card 💌
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="card-footer">
+        <p>Handcrafted with love for 12+ years of best friendship ♡</p>
+      </footer>
+    </main>
+
+    <!-- ===================================================================
+         LIGHTBOX MODAL FOR POLAROID MEMORIES
+         =================================================================== -->
+    <div
+      id="lightbox"
+      class="modal-overlay is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-caption"
+      aria-hidden="true"
+    >
+      <div class="lightbox-card">
+        <button id="lightbox-close" class="modal-close-btn" type="button" aria-label="Close photo">
+          ✕
+        </button>
+
+        <div class="lightbox-media-row">
+          <button
+            id="lightbox-prev"
+            class="lightbox-nav-btn"
+            type="button"
+            aria-label="Previous memory"
+          >
+            ‹
+          </button>
+
+          <figure class="lightbox-figure">
+            <div class="lightbox-img-wrap">
+              <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+            </div>
+            <figcaption class="lightbox-details">
+              <span id="lightbox-meta" class="lightbox-meta"></span>
+              <p id="lightbox-caption" class="lightbox-caption"></p>
+              <p id="lightbox-story" class="lightbox-story"></p>
+            </figcaption>
+          </figure>
+
+          <button
+            id="lightbox-next"
+            class="lightbox-nav-btn"
+            type="button"
+            aria-label="Next memory"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         FINAL SURPRISE MODAL — VIRTUAL BOUQUET & 12 REASONS I LOVE YOU
+         =================================================================== -->
+    <div
+      id="bouquet-modal"
+      class="modal-overlay is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bouquet-title"
+      aria-hidden="true"
+    >
+      <div class="bouquet-card">
+        <button
+          id="bouquet-close"
+          class="modal-close-btn"
+          type="button"
+          aria-label="Close final surprise"
+        >
+          ✕
+        </button>
+
+        <!-- Hand-drawn SVG Flower Bouquet -->
+        <div class="bouquet-illustration" aria-hidden="true">
+          <svg viewBox="0 0 180 140" fill="none">
+            <!-- Stems & Leaves -->
+            <path d="M90 128V52M90 128L62 56M90 128L118 56M90 128L46 74M90 128L134 74" stroke="#6f9c76" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="62" cy="88" rx="14" ry="7" transform="rotate(-35 62 88)" fill="#9ec5a3" />
+            <ellipse cx="118" cy="88" rx="14" ry="7" transform="rotate(35 118 88)" fill="#9ec5a3" />
+            <!-- Paper Wrap & Ribbon -->
+            <path d="M62 86L118 86L98 134H82L62 86Z" fill="#fff5f7" stroke="#e4a9bc" stroke-width="2" />
+            <path d="M74 96C82 100 98 100 106 96" stroke="#e76d8f" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="90" cy="99" r="5" fill="#e76d8f" />
+            <!-- Pastel Blooms -->
+            <g transform="translate(90 42)">
+              <circle cx="-11" cy="0" r="10" fill="#f7b2c8" />
+              <circle cx="11" cy="0" r="10" fill="#f7b2c8" />
+              <circle cx="0" cy="-11" r="10" fill="#fbd1df" />
+              <circle cx="0" cy="11" r="10" fill="#fbd1df" />
+              <circle cx="0" cy="0" r="7" fill="#ffd98e" />
+            </g>
+            <g transform="translate(56 54)">
+              <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
+              <circle cx="8" cy="0" r="8" fill="#fde3ec" />
+              <circle cx="0" cy="-8" r="8" fill="#f497b6" />
+              <circle cx="0" cy="8" r="8" fill="#f497b6" />
+              <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
+            </g>
+            <g transform="translate(124 54)">
+              <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
+              <circle cx="8" cy="0" r="8" fill="#fde3ec" />
+              <circle cx="0" cy="-8" r="8" fill="#f497b6" />
+              <circle cx="0" cy="8" r="8" fill="#f497b6" />
+              <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
+            </g>
+            <circle cx="42" cy="70" r="8" fill="#f7b2c8" />
+            <circle cx="42" cy="70" r="3.5" fill="#fffDF9" />
+            <circle cx="138" cy="70" r="8" fill="#f7b2c8" />
+            <circle cx="138" cy="70" r="3.5" fill="#fffDF9" />
+          </svg>
+        </div>
+
+        <p class="section-kicker">A Bouquet For My Bestie</p>
+        <h3 id="bouquet-title" class="bouquet-title">12 Reasons You're My Forever Person</h3>
+
+        <ol class="reasons-list">
+          <li>Your laugh can fix the worst day in seconds.</li>
+          <li>Twelve years later, you still know what I'm thinking with one look.</li>
+          <li>You hype me up like nobody else on this planet.</li>
+          <li>Every ordinary hangout with you turns into a core memory.</li>
+          <li>You listen without judgment and love with your whole heart.</li>
+          <li>Even silence with you feels warm, safe, and comforting.</li>
+          <li>Your honesty keeps me grounded whenever I doubt myself.</li>
+          <li>You make every festival, selfie, and trip ten times brighter.</li>
+          <li>You've stood beside me through every awkward school phase and glow-up.</li>
+          <li>Your kindness touches everyone lucky enough to know you.</li>
+          <li>You're brave enough for zip-lines and gentle enough to hold my heart.</li>
+          <li>Life simply wouldn't feel like mine without you in it.</li>
+        </ol>
+
+        <div class="bouquet-actions">
+          <button id="virtual-hug-btn" class="primary-btn" type="button">
+            Send a Birthday Hug 💗
+          </button>
+        </div>
+        <p id="hug-feedback" class="hug-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Custom Vanilla JS -->
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
