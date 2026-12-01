@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday, Bestie",
+  "description": "An interactive digital birthday greeting card, scrapbook, and 12+ year friendship keepsake.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
