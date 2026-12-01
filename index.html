@@ -36,9 +36,9 @@
       id="sound-toggle"
       class="sound-toggle is-hidden"
       type="button"
-      aria-label="Play gentle birthday chime"
-      aria-pressed="false"
-      title="Play birthday chime"
+      aria-label="Pause or play birthday song"
+      aria-pressed="true"
+      title="Pause or play birthday song"
     >
       <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 18V5l12-2v13"></path>
@@ -190,7 +190,7 @@
             </div>
 
             <!-- Rich Pinterest Scrapbook Keepsake Moodboard -->
-            <div class="hero-moodboard" aria-label="Featured friendship memories collage">
+            <div id="hero-moodboard" class="hero-moodboard" aria-label="Featured friendship memories collage">
               <!-- Soft Pastel Glow Halo -->
               <div class="moodboard-halo" aria-hidden="true"></div>
 
@@ -297,10 +297,10 @@
 
             <div class="stationery-inner">
               <div class="letter-meta">
-                <span class="letter-date">Birthday Edition · 12+ Years of Us</span>
+                <span class="letter-date">Birthday Special · 12+ Years of Us 💌</span>
               </div>
 
-              <p class="letter-salutation">Dearest Bestie,</p>
+              <p class="letter-salutation">Meri Pyaari Bestie, 🥹💗</p>
 
               <!-- Typewriter Target Container -->
               <div
@@ -310,8 +310,8 @@
               ></div>
 
               <div id="letter-signature" class="letter-signature">
-                <p class="sig-closing">With all the love in my heart,</p>
-                <p class="sig-name">Forever Your Person 💗</p>
+                <p class="sig-closing">Hamesha tere saath, har haal mein,</p>
+                <p class="sig-name">Forever Teri Apni Bestie 🫂🎀</p>
               </div>
             </div>
 
@@ -325,6 +325,90 @@
             <button id="letter-control-btn" class="secondary-btn" type="button">
               Read Full Letter Instantly
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3B. BIRTHDAY QUEEN SPOTLIGHT (3 Iconic Looks · Editorial Cameo Showcase)
+           ================================================================= -->
+      <section id="queen-spotlight" class="spotlight-section" aria-labelledby="spotlight-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Main Character Era 👑</p>
+            <h2 id="spotlight-heading" class="section-title">Today's Birthday Queen</h2>
+            <p class="section-subtitle">
+              Tap any portrait to send extra birthday hype—because nobody serves looks like you, Bestie!
+            </p>
+          </div>
+
+          <div class="spotlight-grid">
+            <button
+              class="spotlight-card reveal-on-scroll"
+              type="button"
+              data-hype="10/10 Royal Princess energy!! Literally fairytale se utar ke aayi hai 👑💗"
+              aria-pressed="false"
+            >
+              <span class="spotlight-crest" aria-hidden="true">👑</span>
+              <span class="spotlight-tag">Look 01 · Fairy Tale</span>
+              <div class="spotlight-frame">
+                <img
+                  src="./assets/aistudio/image_2a556a5b.png"
+                  alt="Bestie in white and pink lehenga looking over her shoulder under golden chandeliers"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <h3 class="spotlight-name">Royal Princess Vibe</h3>
+              <p class="spotlight-caption">Chandeliers bhi tere glow ke aage fail hain ✨💗</p>
+            </button>
+
+            <button
+              class="spotlight-card is-spotlighted reveal-on-scroll"
+              type="button"
+              data-hype="Desi Barbie alert!! Pink suit, choodiyan aur ye cute shy smile ne dil jeet liya 🎀🥹"
+              aria-pressed="true"
+            >
+              <span class="spotlight-crest" aria-hidden="true">🎀</span>
+              <span class="spotlight-tag">Look 02 · Desi Barbie</span>
+              <div class="spotlight-frame">
+                <img
+                  src="./assets/aistudio/image_a80dfdd6.png"
+                  alt="Bestie smiling in bright pink embroidered kurta set with pink bangles"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <h3 class="spotlight-name">Pretty in Pink</h3>
+              <p class="spotlight-caption">Rani pink suit + choodiyan = total heart-stealer 🌸💅🏻</p>
+            </button>
+
+            <button
+              class="spotlight-card reveal-on-scroll"
+              type="button"
+              data-hype="Golden hour bhi tere saamne jealous ho jaye! Absolute showstopper in saree 💙✨"
+              aria-pressed="false"
+            >
+              <span class="spotlight-crest" aria-hidden="true">✨</span>
+              <span class="spotlight-tag">Look 03 · Golden Hour</span>
+              <div class="spotlight-frame">
+                <img
+                  src="./assets/aistudio/image_385a0eee.png"
+                  alt="Bestie smiling in golden sunlight wearing a midnight blue saree"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <h3 class="spotlight-name">Sunkissed Saree Queen</h3>
+              <p class="spotlight-caption">Dhoop + midnight saree + wo effortless smile 💙☀️</p>
+            </button>
+          </div>
+
+          <div class="spotlight-hype-box reveal-on-scroll" aria-live="polite">
+            <span class="hype-badge" aria-hidden="true">💗 Hype Note</span>
+            <p id="spotlight-hype-text" class="hype-quote">
+              Desi Barbie alert!! Pink suit, choodiyan aur ye cute shy smile ne dil jeet liya 🎀🥹
+            </p>
           </div>
         </div>
       </section>
@@ -384,7 +468,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 01 · 2014</span>
+                    <span class="timeline-year">Chapter 01</span>
                     <h3 class="timeline-card-title">Where It All Began</h3>
                     <p>
                       Braided hair, Kendriya Vidyalaya corridors, sharing tiffins between bells, and
@@ -411,7 +495,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 02 · 2016</span>
+                    <span class="timeline-year">Chapter 02</span>
                     <h3 class="timeline-card-title">Endless Giggles &amp; Heart Filters</h3>
                     <p>
                       A thousand silly selfies, secret eye-contact across the classroom, and inside
@@ -438,7 +522,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 03 · 2019</span>
+                    <span class="timeline-year">Chapter 03</span>
                     <h3 class="timeline-card-title">Growing Up Side By Side</h3>
                     <p>
                       Winter sweaters, late-evening talks, surviving exams together, and learning
@@ -465,7 +549,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 04 · 2021</span>
+                    <span class="timeline-year">Chapter 04</span>
                     <h3 class="timeline-card-title">My Safe Place, Always</h3>
                     <p>
                       No matter how busy life got, one hug or one phone call with you felt like
@@ -492,7 +576,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 05 · 2023</span>
+                    <span class="timeline-year">Chapter 05</span>
                     <h3 class="timeline-card-title">Festive Glow &amp; Mirror Selfies</h3>
                     <p>
                       Dressing up in kurtis and jhumkas, hyping each other up in front of every
@@ -519,7 +603,7 @@
                     </div>
                   </div>
                   <div class="timeline-content">
-                    <span class="timeline-year">Chapter 06 · 2026 &amp; Forever</span>
+                    <span class="timeline-year">Chapter 06 · Forever</span>
                     <h3 class="timeline-card-title">12+ Years &amp; Still Fearless</h3>
                     <p>
                       From childhood dreams to treetop adventures—twelve years down, and a whole
@@ -579,6 +663,218 @@
                 Pull Another Note 💌
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5C. OPEN WHEN... MINI PASTEL ENVELOPES
+           ================================================================= -->
+      <section id="open-when" class="open-when-section" aria-labelledby="open-when-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Little Pocket Letters</p>
+            <h2 id="open-when-heading" class="section-title">Open When... Bestie 💌</h2>
+            <p class="section-subtitle">
+              Tap any mini envelope below whenever you need a tiny piece of my heart.
+            </p>
+          </div>
+
+          <div class="open-when-grid">
+            <article class="mini-env-card reveal-on-scroll">
+              <button
+                class="mini-env-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span class="mini-env-seal" aria-hidden="true">🥹</span>
+                <span class="mini-env-label">Open When...</span>
+                <h3 class="mini-env-title">You Miss Me</h3>
+                <span class="mini-env-hint">Tap to open envelope ♡</span>
+              </button>
+              <div class="mini-env-note">
+                <p>
+                  Bas ek text bhej de ya call mila le Bestie! 🥹 Chahe hum kitni bhi door hon,
+                  mera dil hamesha tere paas hi rehta hai. Wait mat kar, ping me right now! 💗🫂
+                </p>
+              </div>
+            </article>
+
+            <article class="mini-env-card reveal-on-scroll">
+              <button
+                class="mini-env-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span class="mini-env-seal" aria-hidden="true">😂</span>
+                <span class="mini-env-label">Open When...</span>
+                <h3 class="mini-env-title">You Need a Laugh</h3>
+                <span class="mini-env-hint">Tap to open envelope ♡</span>
+              </button>
+              <div class="mini-env-note">
+                <p>
+                  Yaad kar school mein hum dono teacher ke saamne bina baat ke hasi control karti thi
+                  aur ek look se phir phoot padti thi 😭😂 Tu aaj bhi meri favourite comedy partner hai!
+                </p>
+              </div>
+            </article>
+
+            <article class="mini-env-card reveal-on-scroll">
+              <button
+                class="mini-env-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span class="mini-env-seal" aria-hidden="true">🫂</span>
+                <span class="mini-env-label">Open When...</span>
+                <h3 class="mini-env-title">Life Feels Heavy</h3>
+                <span class="mini-env-hint">Tap to open envelope ♡</span>
+              </button>
+              <div class="mini-env-note">
+                <p>
+                  Gehri saans le jaan, tu akele nahi hai ✨ Har bure din mein tera haath pakadne ke
+                  liye main yahin hoon. Ye phase bhi nikal jayega aur tu aur strong niklegi 🌷💗
+                </p>
+              </div>
+            </article>
+
+            <article class="mini-env-card reveal-on-scroll">
+              <button
+                class="mini-env-trigger"
+                type="button"
+                aria-expanded="false"
+              >
+                <span class="mini-env-seal" aria-hidden="true">🥳</span>
+                <span class="mini-env-label">Open When...</span>
+                <h3 class="mini-env-title">You Feel Unstoppable</h3>
+                <span class="mini-env-hint">Tap to open envelope ♡</span>
+              </button>
+              <div class="mini-env-note">
+                <p>
+                  YES QUEEN!! 👑💅🏻 Mujhe hamesha se pata tha tu sab kuch phod degi! Chal ab
+                  celebrate karne ke liye apna best outfit pehen aur mirror selfie bhej mujhe 📸🎀
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5D. REDEEMABLE BESTIE BIRTHDAY COUPONS
+           ================================================================= -->
+      <section id="coupons" class="coupons-section" aria-labelledby="coupons-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">No Expiry Date Ever</p>
+            <h2 id="coupons-heading" class="section-title">Bestie Birthday Vouchers 🎟️</h2>
+            <p class="section-subtitle">
+              Tap any cute pastel coupon below to claim it—100% redeemable with zero excuses!
+            </p>
+          </div>
+
+          <div class="coupons-grid">
+            <article class="coupon-ticket reveal-on-scroll">
+              <div class="coupon-stub" aria-hidden="true">
+                <span class="stub-tag">PASS 01</span>
+                <span class="stub-emoji">📞</span>
+                <span class="stub-valid">24/7 VALID</span>
+              </div>
+              <div class="coupon-body">
+                <h3 class="coupon-title">2 AM Overthinking Call</h3>
+                <p class="coupon-desc">
+                  Chahe raat ke 2 baje ho ya 4 baje, call uthaungi + full gossip &amp; free therapy session 🫶🏻
+                </p>
+                <button class="coupon-claim-btn" type="button">Claim Voucher 🎀</button>
+              </div>
+            </article>
+
+            <article class="coupon-ticket reveal-on-scroll">
+              <div class="coupon-stub" aria-hidden="true">
+                <span class="stub-tag">PASS 02</span>
+                <span class="stub-emoji">🥟</span>
+                <span class="stub-valid">MY TREAT</span>
+              </div>
+              <div class="coupon-body">
+                <h3 class="coupon-title">Momos &amp; Chai Date</h3>
+                <p class="coupon-desc">
+                  Meri taraf se full foodie treat! Tu bas din aur jagah decide kar, bill mera ☕💗
+                </p>
+                <button class="coupon-claim-btn" type="button">Claim Voucher 🎀</button>
+              </div>
+            </article>
+
+            <article class="coupon-ticket reveal-on-scroll">
+              <div class="coupon-stub" aria-hidden="true">
+                <span class="stub-tag">PASS 03</span>
+                <span class="stub-emoji">📸</span>
+                <span class="stub-valid">UNLIMITED</span>
+              </div>
+              <div class="coupon-body">
+                <h3 class="coupon-title">Personal Paparazzi Day</h3>
+                <p class="coupon-desc">
+                  Har outfit par "10/10 slay" hype + 50 angles se aesthetic &amp; goofy photos click karna 💅🏻✨
+                </p>
+                <button class="coupon-claim-btn" type="button">Claim Voucher 🎀</button>
+              </div>
+            </article>
+
+            <article class="coupon-ticket reveal-on-scroll">
+              <div class="coupon-stub" aria-hidden="true">
+                <span class="stub-tag">PASS 04</span>
+                <span class="stub-emoji">🫂</span>
+                <span class="stub-valid">FOREVER</span>
+              </div>
+              <div class="coupon-body">
+                <h3 class="coupon-title">Tight Bear Hug Pass</h3>
+                <p class="coupon-desc">
+                  Valid anytime jab tu sad ho, tired ho, ya bina kisi reason ke bas gale lagna ho 🥹💖
+                </p>
+                <button class="coupon-claim-btn" type="button">Claim Voucher 🎀</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5E. FOREVER PINKY PROMISES
+           ================================================================= -->
+      <section id="promises" class="promises-section" aria-labelledby="promises-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Locked With a Bow</p>
+            <h2 id="promises-heading" class="section-title">Our Forever Pinky Promises 🤙🏻</h2>
+          </div>
+
+          <div class="promises-grid">
+            <article class="promise-card reveal-on-scroll">
+              <span class="promise-badge" aria-hidden="true">🎀</span>
+              <span class="promise-num">Promise 01</span>
+              <h3 class="promise-title">Sabse Tez Hype</h3>
+              <p>Chahe chhoti jeet ho ya bada sapna, sabse pehle main hi cheer karungi.</p>
+            </article>
+
+            <article class="promise-card reveal-on-scroll">
+              <span class="promise-badge" aria-hidden="true">🌸</span>
+              <span class="promise-num">Promise 02</span>
+              <h3 class="promise-title">Zero Distance Vibes</h3>
+              <p>Busy weeks ke baad bhi jab milenge, wahin se hassi shuru hogi.</p>
+            </article>
+
+            <article class="promise-card reveal-on-scroll">
+              <span class="promise-badge" aria-hidden="true">👽</span>
+              <span class="promise-num">Promise 03</span>
+              <h3 class="promise-title">Goofy Filter Ritual</h3>
+              <p>Auto rides, mirror checks aur ajeeb filters kabhi band nahi honge.</p>
+            </article>
+
+            <article class="promise-card reveal-on-scroll">
+              <span class="promise-badge" aria-hidden="true">💗</span>
+              <span class="promise-num">Promise 04</span>
+              <h3 class="promise-title">Saath Budhe Hona Hai</h3>
+              <p>12+ saal toh sirf shuruwat hai, poori life saath chaotic rehna hai.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -802,7 +1098,7 @@
       aria-labelledby="bouquet-title"
       aria-hidden="true"
     >
-      <div class="bouquet-card">
+      <div id="bouquet-card" class="bouquet-card">
         <button
           id="bouquet-close"
           class="modal-close-btn"
@@ -812,67 +1108,83 @@
           ✕
         </button>
 
-        <!-- Hand-drawn SVG Flower Bouquet -->
-        <div class="bouquet-illustration" aria-hidden="true">
-          <svg viewBox="0 0 180 140" fill="none">
-            <!-- Stems & Leaves -->
-            <path d="M90 128V52M90 128L62 56M90 128L118 56M90 128L46 74M90 128L134 74" stroke="#6f9c76" stroke-width="3" stroke-linecap="round" />
-            <ellipse cx="62" cy="88" rx="14" ry="7" transform="rotate(-35 62 88)" fill="#9ec5a3" />
-            <ellipse cx="118" cy="88" rx="14" ry="7" transform="rotate(35 118 88)" fill="#9ec5a3" />
-            <!-- Paper Wrap & Ribbon -->
-            <path d="M62 86L118 86L98 134H82L62 86Z" fill="#fff5f7" stroke="#e4a9bc" stroke-width="2" />
-            <path d="M74 96C82 100 98 100 106 96" stroke="#e76d8f" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="90" cy="99" r="5" fill="#e76d8f" />
-            <!-- Pastel Blooms -->
-            <g transform="translate(90 42)">
-              <circle cx="-11" cy="0" r="10" fill="#f7b2c8" />
-              <circle cx="11" cy="0" r="10" fill="#f7b2c8" />
-              <circle cx="0" cy="-11" r="10" fill="#fbd1df" />
-              <circle cx="0" cy="11" r="10" fill="#fbd1df" />
-              <circle cx="0" cy="0" r="7" fill="#ffd98e" />
-            </g>
-            <g transform="translate(56 54)">
-              <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
-              <circle cx="8" cy="0" r="8" fill="#fde3ec" />
-              <circle cx="0" cy="-8" r="8" fill="#f497b6" />
-              <circle cx="0" cy="8" r="8" fill="#f497b6" />
-              <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
-            </g>
-            <g transform="translate(124 54)">
-              <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
-              <circle cx="8" cy="0" r="8" fill="#fde3ec" />
-              <circle cx="0" cy="-8" r="8" fill="#f497b6" />
-              <circle cx="0" cy="8" r="8" fill="#f497b6" />
-              <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
-            </g>
-            <circle cx="42" cy="70" r="8" fill="#f7b2c8" />
-            <circle cx="42" cy="70" r="3.5" fill="#fffDF9" />
-            <circle cx="138" cy="70" r="8" fill="#f7b2c8" />
-            <circle cx="138" cy="70" r="3.5" fill="#fffDF9" />
-          </svg>
+        <!-- Decorative Corner Flourishes -->
+        <span class="bouquet-corner bc-tl" aria-hidden="true">✦</span>
+        <span class="bouquet-corner bc-bl" aria-hidden="true">♡</span>
+        <span class="bouquet-corner bc-br" aria-hidden="true">✦</span>
+
+        <!-- Top Ribbon Bow Header -->
+        <div class="bouquet-top-ribbon" aria-hidden="true">🎀 Specially For My Bestie</div>
+
+        <!-- Hand-drawn SVG Flower Bouquet inside Blush Halo -->
+        <div class="bouquet-stage">
+          <div class="bouquet-halo" aria-hidden="true"></div>
+          <span class="bouquet-float bf1" aria-hidden="true">♡</span>
+          <span class="bouquet-float bf2" aria-hidden="true">✦</span>
+          <span class="bouquet-float bf3" aria-hidden="true">🌸</span>
+          <div class="bouquet-illustration" aria-hidden="true">
+            <svg viewBox="0 0 180 140" fill="none">
+              <!-- Stems & Leaves -->
+              <path d="M90 128V52M90 128L62 56M90 128L118 56M90 128L46 74M90 128L134 74" stroke="#6f9c76" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="62" cy="88" rx="14" ry="7" transform="rotate(-35 62 88)" fill="#9ec5a3" />
+              <ellipse cx="118" cy="88" rx="14" ry="7" transform="rotate(35 118 88)" fill="#9ec5a3" />
+              <!-- Paper Wrap & Ribbon -->
+              <path d="M62 86L118 86L98 134H82L62 86Z" fill="#fff5f7" stroke="#e4a9bc" stroke-width="2" />
+              <path d="M74 96C82 100 98 100 106 96" stroke="#e76d8f" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="90" cy="99" r="5" fill="#e76d8f" />
+              <!-- Pastel Blooms -->
+              <g transform="translate(90 42)">
+                <circle cx="-11" cy="0" r="10" fill="#f7b2c8" />
+                <circle cx="11" cy="0" r="10" fill="#f7b2c8" />
+                <circle cx="0" cy="-11" r="10" fill="#fbd1df" />
+                <circle cx="0" cy="11" r="10" fill="#fbd1df" />
+                <circle cx="0" cy="0" r="7" fill="#ffd98e" />
+              </g>
+              <g transform="translate(56 54)">
+                <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
+                <circle cx="8" cy="0" r="8" fill="#fde3ec" />
+                <circle cx="0" cy="-8" r="8" fill="#f497b6" />
+                <circle cx="0" cy="8" r="8" fill="#f497b6" />
+                <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
+              </g>
+              <g transform="translate(124 54)">
+                <circle cx="-8" cy="0" r="8" fill="#fde3ec" />
+                <circle cx="8" cy="0" r="8" fill="#fde3ec" />
+                <circle cx="0" cy="-8" r="8" fill="#f497b6" />
+                <circle cx="0" cy="8" r="8" fill="#f497b6" />
+                <circle cx="0" cy="0" r="5.5" fill="#ffd98e" />
+              </g>
+              <circle cx="42" cy="70" r="8" fill="#f7b2c8" />
+              <circle cx="42" cy="70" r="3.5" fill="#fffDF9" />
+              <circle cx="138" cy="70" r="8" fill="#f7b2c8" />
+              <circle cx="138" cy="70" r="3.5" fill="#fffDF9" />
+            </svg>
+          </div>
         </div>
 
         <p class="section-kicker">A Bouquet For My Bestie</p>
         <h3 id="bouquet-title" class="bouquet-title">12 Reasons You're My Forever Person</h3>
+        <p class="bouquet-subnote">Little love notes tucked inside your birthday bouquet ♡</p>
 
-        <ol class="reasons-list">
-          <li>Your laugh can fix the worst day in seconds.</li>
-          <li>Twelve years later, you still know what I'm thinking with one look.</li>
-          <li>You hype me up like nobody else on this planet.</li>
-          <li>Every ordinary hangout with you turns into a core memory.</li>
-          <li>You listen without judgment and love with your whole heart.</li>
-          <li>Even silence with you feels warm, safe, and comforting.</li>
-          <li>Your honesty keeps me grounded whenever I doubt myself.</li>
-          <li>You make every festival, selfie, and trip ten times brighter.</li>
-          <li>You've stood beside me through every awkward school phase and glow-up.</li>
-          <li>Your kindness touches everyone lucky enough to know you.</li>
-          <li>You're brave enough for zip-lines and gentle enough to hold my heart.</li>
-          <li>Life simply wouldn't feel like mine without you in it.</li>
+        <ol class="reasons-grid">
+          <li class="reason-note"><span class="reason-num">01 ♡</span><span>Your laugh can fix the worst day in seconds.</span></li>
+          <li class="reason-note"><span class="reason-num">02 ♡</span><span>Twelve years later, you still know what I'm thinking with one look.</span></li>
+          <li class="reason-note"><span class="reason-num">03 ♡</span><span>You hype me up like nobody else on this planet.</span></li>
+          <li class="reason-note"><span class="reason-num">04 ♡</span><span>Every ordinary hangout with you turns into a core memory.</span></li>
+          <li class="reason-note"><span class="reason-num">05 ♡</span><span>You listen without judgment and love with your whole heart.</span></li>
+          <li class="reason-note"><span class="reason-num">06 ♡</span><span>Even silence with you feels warm, safe, and comforting.</span></li>
+          <li class="reason-note"><span class="reason-num">07 ♡</span><span>Your honesty keeps me grounded whenever I doubt myself.</span></li>
+          <li class="reason-note"><span class="reason-num">08 ♡</span><span>You make every festival, selfie, and trip ten times brighter.</span></li>
+          <li class="reason-note"><span class="reason-num">09 ♡</span><span>You've stood beside me through every awkward school phase and glow-up.</span></li>
+          <li class="reason-note"><span class="reason-num">10 ♡</span><span>Your kindness touches everyone lucky enough to know you.</span></li>
+          <li class="reason-note"><span class="reason-num">11 ♡</span><span>You're brave enough for zip-lines and gentle enough to hold my heart.</span></li>
+          <li class="reason-note"><span class="reason-num">12 ♡</span><span>Life simply wouldn't feel like mine without you in it.</span></li>
         </ol>
 
         <div class="bouquet-actions">
-          <button id="virtual-hug-btn" class="primary-btn" type="button">
-            Send a Birthday Hug 💗
+          <button id="virtual-hug-btn" class="primary-btn hug-btn" type="button">
+            <span class="hug-emoji" aria-hidden="true">🫂</span>
+            <span>Send a Birthday Hug 🤗</span>
           </button>
         </div>
         <p id="hug-feedback" class="hug-feedback" aria-live="polite"></p>

@@ -161,9 +161,10 @@ const MEMORIES = [
    2. HEARTFELT BIRTHDAY LETTER PARAGRAPHS (For Typewriter Effect)
    -------------------------------------------------------------------------- */
 const LETTER_PARAGRAPHS = [
-  'Happy Birthday, Bestie! Over twelve unforgettable years of growing up together, and I still smile every time I think back to our school days—braided hair, shared lunches, and whispered jokes in the middle of class.',
-  'Through every awkward phase, every late-night overthinking call, every big milestone, and every quiet afternoon, you have been my constant. Thank you for loving me on my best days, holding me up on my hardest days, and celebrating every tiny win as if it were your own.',
-  'I hope this new year wraps you in soft mornings, fearless adventures, peace that stays, and dreams that unfold even better than you imagined. No matter where life takes us, Bestie, you will always be my person.',
+  'Happy Birthday meri jaan, Bestie!! 🎂🥳🎀 12+ saal ho gaye yaar humari dosti ko aur aaj bhi school ke wo din soch kar face par badi si smile aa jaati hai—do chotiyan, class ke beech mein chhup ke tiffin share karna, aur teacher ke saamne ek dusre ko dekh ke hasi control karna 😂🫶🏻',
+  'Sach bataun toh tu sirf meri best friend nahi hai, tu mera safe space aur meri poori duniya hai 🥹💗 Mere har cringe phase, raat ke 2 baje wale overthinking calls, mood swings aur chhoti-chhoti khushiyon mein tu bina kisi condition ke mere saath khadi rahi hai ✨🫂',
+  'Bina kuch bole sirf aankhon se samajh jaana, har stupid decision par pehle daantna aur phir sabse zyada hype karna—ye sab sirf tu hi kar sakti hai 😭💅🏻 Chahe auto rides ho, mirror selfies ho, ya bina baat ke pagalpan, tere bina meri zindagi bilkul boring hoti yaar 💕🌸',
+  'Bas yahi dua hai ki tera ye naya saal tere liye endless khushiyan, sukoon, khoob saari success aur har wo cheez leke aaye jo tu deserve karti hai 🌷✨ Life mein hum kahin bhi chale jaayein, tu hamesha meri #1 person rahegi. Love you to the moon and back, Bestie!! 🫂💖🎉',
 ];
 
 /* --------------------------------------------------------------------------
@@ -174,6 +175,7 @@ const envelopeWrapper = document.getElementById('envelope-wrapper');
 const openEnvelopeBtn = document.getElementById('open-envelope-btn');
 const cardExperience = document.getElementById('card-experience');
 const soundToggleBtn = document.getElementById('sound-toggle');
+const heroMoodboard = document.getElementById('hero-moodboard');
 
 const typewriterBody = document.getElementById('typewriter-body');
 const letterSignature = document.getElementById('letter-signature');
@@ -203,6 +205,7 @@ const pullNoteBtn = document.getElementById('pull-note-btn');
 const finalSurpriseBtn = document.getElementById('final-surprise-btn');
 const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
 const bouquetModal = document.getElementById('bouquet-modal');
+const bouquetCard = document.getElementById('bouquet-card');
 const bouquetClose = document.getElementById('bouquet-close');
 const virtualHugBtn = document.getElementById('virtual-hug-btn');
 const hugFeedback = document.getElementById('hug-feedback');
@@ -213,26 +216,90 @@ const ctx = confettiCanvas.getContext('2d');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------------------
-   4. SOFT WEB AUDIO BIRTHDAY CHIME (Zero External Files)
+   4. CONTINUOUS WEB AUDIO BIRTHDAY SONG & CHIMES (Zero External Files)
    -------------------------------------------------------------------------- */
 let audioCtx = null;
+let songMasterGain = null;
 let chimeActive = false;
+let songLoopTimer = null;
+let songSessionId = 0;
+let activeSongNodes = [];
 
-function playNoteSequence(notes, tempoMs = 260) {
+// Full 4-phrase "Happy Birthday To You" score: [offsetSec, freqHz, durationSec, gain]
+const BIRTHDAY_SONG_LOOP_SEC = 13.8;
+const BIRTHDAY_SONG_NOTES = [
+  // Phrase 1: Happy Birthday to you
+  [0.0, 523.25, 0.26, 0.075],
+  [0.32, 523.25, 0.22, 0.07],
+  [0.62, 587.33, 0.46, 0.08],
+  [1.14, 523.25, 0.46, 0.08],
+  [1.66, 698.46, 0.46, 0.085],
+  [2.18, 659.25, 0.92, 0.085],
+  // Warm harmony bass (Phrase 1)
+  [0.62, 261.63, 1.0, 0.028],
+  [1.66, 349.23, 1.35, 0.028],
+
+  // Phrase 2: Happy Birthday to you
+  [3.35, 523.25, 0.26, 0.075],
+  [3.67, 523.25, 0.22, 0.07],
+  [3.97, 587.33, 0.46, 0.08],
+  [4.49, 523.25, 0.46, 0.08],
+  [5.01, 783.99, 0.46, 0.085],
+  [5.53, 698.46, 0.92, 0.085],
+  // Warm harmony bass (Phrase 2)
+  [3.97, 261.63, 1.0, 0.028],
+  [5.01, 349.23, 1.35, 0.028],
+
+  // Phrase 3: Happy Birthday dear Bestie
+  [6.7, 523.25, 0.26, 0.075],
+  [7.02, 523.25, 0.22, 0.07],
+  [7.32, 1046.5, 0.46, 0.085],
+  [7.84, 880.0, 0.46, 0.085],
+  [8.36, 698.46, 0.46, 0.08],
+  [8.88, 659.25, 0.46, 0.08],
+  [9.4, 587.33, 0.92, 0.08],
+  // Warm harmony bass (Phrase 3)
+  [7.32, 349.23, 1.0, 0.028],
+  [8.36, 293.66, 1.8, 0.028],
+
+  // Phrase 4: Happy Birthday to you
+  [10.55, 932.33, 0.26, 0.078],
+  [10.87, 932.33, 0.22, 0.072],
+  [11.17, 880.0, 0.46, 0.082],
+  [11.69, 698.46, 0.46, 0.082],
+  [12.21, 783.99, 0.46, 0.082],
+  [12.73, 698.46, 1.02, 0.09],
+  // Warm harmony bass (Phrase 4)
+  [11.69, 261.63, 1.0, 0.028],
+  [12.73, 349.23, 1.05, 0.032],
+];
+
+function ensureAudioContext() {
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
+    if (!AudioContextClass) return null;
     audioCtx = new AudioContextClass();
+  }
+  if (!songMasterGain && audioCtx) {
+    songMasterGain = audioCtx.createGain();
+    songMasterGain.gain.setValueAtTime(1, audioCtx.currentTime);
+    songMasterGain.connect(audioCtx.destination);
   }
   if (audioCtx.state === 'suspended') {
     audioCtx.resume();
   }
+  return audioCtx;
+}
 
-  const now = audioCtx.currentTime;
+function playNoteSequence(notes, tempoMs = 260) {
+  const ctxAudio = ensureAudioContext();
+  if (!ctxAudio) return;
+
+  const now = ctxAudio.currentTime;
   notes.forEach(([freq, duration], idx) => {
     if (!freq) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const osc = ctxAudio.createOscillator();
+    const gain = ctxAudio.createGain();
     const start = now + (idx * tempoMs) / 1000;
 
     osc.type = 'sine';
@@ -243,29 +310,84 @@ function playNoteSequence(notes, tempoMs = 260) {
     gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctxAudio.destination);
     osc.start(start);
     osc.stop(start + duration + 0.04);
   });
 }
 
-function playBirthdayMelody() {
-  // Soft music-box "Happy Birthday" opening phrase
-  const melody = [
-    [523.25, 0.25], // C5
-    [523.25, 0.22], // C5
-    [587.33, 0.42], // D5
-    [523.25, 0.42], // C5
-    [698.46, 0.42], // F5
-    [659.25, 0.7],  // E5
-    [523.25, 0.25], // C5
-    [523.25, 0.22], // C5
-    [587.33, 0.42], // D5
-    [523.25, 0.42], // C5
-    [783.99, 0.42], // G5
-    [698.46, 0.75], // F5
-  ];
-  playNoteSequence(melody, 290);
+function updateSoundToggleUI(isPlaying) {
+  soundToggleBtn.classList.toggle('is-playing', isPlaying);
+  soundToggleBtn.setAttribute('aria-pressed', String(isPlaying));
+  soundToggleBtn.title = isPlaying ? 'Pause birthday song' : 'Play birthday song';
+}
+
+function clearScheduledSongNodes() {
+  clearTimeout(songLoopTimer);
+  songLoopTimer = null;
+  activeSongNodes.forEach((osc) => {
+    try {
+      osc.stop();
+      osc.disconnect();
+    } catch {
+      // Ignore already stopped oscillators
+    }
+  });
+  activeSongNodes = [];
+}
+
+function scheduleBirthdaySongIteration(sessionId, startDelaySec = 0) {
+  if (!chimeActive || sessionId !== songSessionId) return;
+  const ctxAudio = ensureAudioContext();
+  if (!ctxAudio || !songMasterGain) return;
+
+  activeSongNodes = [];
+  const baseTime = ctxAudio.currentTime + startDelaySec;
+
+  BIRTHDAY_SONG_NOTES.forEach(([offsetSec, freq, duration, volume]) => {
+    const osc = ctxAudio.createOscillator();
+    const noteGain = ctxAudio.createGain();
+    const start = baseTime + offsetSec;
+
+    osc.type = volume < 0.04 ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+
+    noteGain.gain.setValueAtTime(0.0008, start);
+    noteGain.gain.exponentialRampToValueAtTime(volume, start + 0.035);
+    noteGain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+
+    osc.connect(noteGain);
+    noteGain.connect(songMasterGain);
+    osc.start(start);
+    osc.stop(start + duration + 0.05);
+    activeSongNodes.push(osc);
+  });
+
+  const nextLoopMs = (startDelaySec + BIRTHDAY_SONG_LOOP_SEC) * 1000;
+  songLoopTimer = setTimeout(() => {
+    if (chimeActive && sessionId === songSessionId) {
+      scheduleBirthdaySongIteration(sessionId, 0.05);
+    }
+  }, nextLoopMs);
+}
+
+function startBirthdaySongLoop(initialDelaySec = 0) {
+  const ctxAudio = ensureAudioContext();
+  if (!ctxAudio) return;
+
+  clearScheduledSongNodes();
+  songSessionId++;
+  chimeActive = true;
+  songMasterGain.gain.setValueAtTime(1, ctxAudio.currentTime);
+  updateSoundToggleUI(true);
+  scheduleBirthdaySongIteration(songSessionId, initialDelaySec);
+}
+
+function stopBirthdaySong() {
+  songSessionId++;
+  chimeActive = false;
+  clearScheduledSongNodes();
+  updateSoundToggleUI(false);
 }
 
 function playSparkleChord() {
@@ -281,16 +403,16 @@ function playSparkleChord() {
 }
 
 soundToggleBtn.addEventListener('click', () => {
-  chimeActive = !chimeActive;
-  soundToggleBtn.classList.toggle('is-playing', chimeActive);
-  soundToggleBtn.setAttribute('aria-pressed', String(chimeActive));
   if (chimeActive) {
-    playBirthdayMelody();
-    setTimeout(() => {
-      chimeActive = false;
-      soundToggleBtn.classList.remove('is-playing');
-      soundToggleBtn.setAttribute('aria-pressed', 'false');
-    }, 3600);
+    stopBirthdaySong();
+  } else {
+    startBirthdaySongLoop(0.05);
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && chimeActive && audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
   }
 });
 
@@ -408,6 +530,7 @@ function openEnvelopeSequence() {
   openEnvelopeBtn.disabled = true;
   envelopeWrapper.classList.add('is-open');
   playSparkleChord();
+  startBirthdaySongLoop(0.55);
 
   // Launch soft pastel burst as the card peeks out
   setTimeout(() => {
@@ -429,9 +552,21 @@ function openEnvelopeSequence() {
       cardExperience.classList.add('is-visible');
       window.scrollTo({ top: 0, behavior: 'instant' });
       initScrollObservers();
+
+      setTimeout(() => {
+        heroMoodboard.classList.add('is-spread');
+      }, 520);
     });
   }, 1750);
 }
+
+heroMoodboard.addEventListener('click', () => {
+  heroMoodboard.classList.remove('is-spread');
+  void heroMoodboard.offsetWidth;
+  setTimeout(() => {
+    heroMoodboard.classList.add('is-spread');
+  }, 60);
+});
 
 openEnvelopeBtn.addEventListener('click', openEnvelopeSequence);
 
@@ -440,8 +575,10 @@ envelopeWrapper.addEventListener('click', openEnvelopeSequence);
 
 replayEnvelopeBtn.addEventListener('click', () => {
   envelopeOpened = false;
+  stopBirthdaySong();
   openEnvelopeBtn.disabled = false;
   envelopeWrapper.classList.remove('is-open');
+  heroMoodboard.classList.remove('is-spread');
   envelopeScreen.classList.remove('is-hidden', 'is-leaving');
   cardExperience.classList.remove('is-visible');
   cardExperience.classList.add('is-hidden');
@@ -470,6 +607,14 @@ function renderFullLetter() {
   letterControlBtn.textContent = 'Replay Letter Animation';
 }
 
+function getLetterGraphemes(text) {
+  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+    const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+    return Array.from(segmenter.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
 function startTypewriterLetter() {
   clearTimeout(typingTimer);
   letterStarted = true;
@@ -485,6 +630,7 @@ function startTypewriterLetter() {
 
   let pIndex = 0;
   let charIndex = 0;
+  let currentChars = getLetterGraphemes(LETTER_PARAGRAPHS[0]);
   let currentP = document.createElement('p');
   const cursor = document.createElement('span');
   cursor.className = 'typewriter-cursor';
@@ -494,20 +640,21 @@ function startTypewriterLetter() {
   currentP.appendChild(cursor);
 
   function typeStep() {
-    const currentText = LETTER_PARAGRAPHS[pIndex];
-    if (charIndex < currentText.length) {
-      cursor.insertAdjacentText('beforebegin', currentText.charAt(charIndex));
+    if (charIndex < currentChars.length) {
+      const ch = currentChars[charIndex];
+      cursor.insertAdjacentText('beforebegin', ch);
       charIndex++;
-      const delay = currentText.charAt(charIndex - 1) === '.' ? 55 : 22;
+      const delay = ch === '.' || ch === '!' ? 52 : 20;
       typingTimer = setTimeout(typeStep, delay);
     } else {
       pIndex++;
       if (pIndex < LETTER_PARAGRAPHS.length) {
         charIndex = 0;
+        currentChars = getLetterGraphemes(LETTER_PARAGRAPHS[pIndex]);
         currentP = document.createElement('p');
         typewriterBody.appendChild(currentP);
         currentP.appendChild(cursor);
-        typingTimer = setTimeout(typeStep, 260);
+        typingTimer = setTimeout(typeStep, 240);
       } else {
         cursor.remove();
         letterSignature.classList.add('is-shown');
@@ -634,7 +781,11 @@ function blowOutAllCandles() {
       makeWishBtn.classList.add('is-hidden');
       relightBtn.classList.remove('is-hidden');
       launchCelebrationBurst(100, false);
-      playBirthdayMelody();
+      if (chimeActive) {
+        playSparkleChord();
+      } else {
+        startBirthdaySongLoop(0.05);
+      }
     }, 380);
   }
 }
@@ -693,6 +844,65 @@ if (pullNoteBtn && jarNoteText && jarNoteCount && jarNoteCard) {
 }
 
 /* --------------------------------------------------------------------------
+   9C. OPEN WHEN... MINI PASTEL ENVELOPES
+   -------------------------------------------------------------------------- */
+const miniEnvTriggers = document.querySelectorAll('.mini-env-trigger');
+
+miniEnvTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const card = trigger.closest('.mini-env-card');
+    if (!card) return;
+    const isNowOpen = card.classList.toggle('is-opened');
+    trigger.setAttribute('aria-expanded', String(isNowOpen));
+    const hint = trigger.querySelector('.mini-env-hint');
+    if (hint) {
+      hint.textContent = isNowOpen ? 'Tap to fold back ♡' : 'Tap to open envelope ♡';
+    }
+    playSparkleChord();
+  });
+});
+
+/* --------------------------------------------------------------------------
+   9D. REDEEMABLE BESTIE BIRTHDAY COUPONS
+   -------------------------------------------------------------------------- */
+const couponClaimBtns = document.querySelectorAll('.coupon-claim-btn');
+
+couponClaimBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const ticket = btn.closest('.coupon-ticket');
+    if (!ticket) return;
+    const isClaimed = ticket.classList.toggle('is-claimed');
+    btn.textContent = isClaimed ? 'Claimed With Love ✓' : 'Claim Voucher 🎀';
+    playSparkleChord();
+    if (isClaimed) {
+      launchCelebrationBurst(32, true);
+    }
+  });
+});
+
+/* --------------------------------------------------------------------------
+   9E. BIRTHDAY QUEEN SPOTLIGHT (Interactive Look Hype)
+   -------------------------------------------------------------------------- */
+const spotlightCards = document.querySelectorAll('.spotlight-card');
+const spotlightHypeText = document.getElementById('spotlight-hype-text');
+
+spotlightCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    spotlightCards.forEach((item) => {
+      item.classList.remove('is-spotlighted');
+      item.setAttribute('aria-pressed', 'false');
+    });
+    card.classList.add('is-spotlighted');
+    card.setAttribute('aria-pressed', 'true');
+    if (spotlightHypeText && card.dataset.hype) {
+      spotlightHypeText.textContent = card.dataset.hype;
+    }
+    playSparkleChord();
+    launchCelebrationBurst(28, true);
+  });
+});
+
+/* --------------------------------------------------------------------------
    10. FINAL SURPRISE MODAL & VIRTUAL HUG
    -------------------------------------------------------------------------- */
 const HUG_MESSAGES = [
@@ -727,6 +937,9 @@ bouquetModal.addEventListener('click', (e) => {
 virtualHugBtn.addEventListener('click', () => {
   launchCelebrationBurst(60, true);
   playSparkleChord();
+  bouquetCard.classList.remove('is-hugging');
+  void bouquetCard.offsetWidth;
+  bouquetCard.classList.add('is-hugging');
   hugFeedback.textContent = HUG_MESSAGES[hugCount % HUG_MESSAGES.length];
   hugCount++;
 });
